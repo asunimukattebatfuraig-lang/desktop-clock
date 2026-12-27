@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="日本の日の出・日の入りに合わせて24時間変化する、Pure HTML/CSS/JS製の動く街デジタル時計。">
+  <title>Desktop Clock - Living City</title>
+  <!-- 使用するウェイト(500, 700)のみ読み込み／オフライン時は標準の等幅フォントに自動切替 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 空（時間帯で変化する空色・太陽・月・星・流れ星・流れる雲） -->
+  <div class="sky" aria-hidden="true">
+    <div class="stars-layer">
+      <div class="stars"></div>
+      <div class="shooting-star shooting-star-1"></div>
+      <div class="shooting-star shooting-star-2"></div>
+    </div>
+    <div class="sun"></div>
+    <div class="moon"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <!-- 奥のビル群 -->
+  <div class="background-buildings" aria-hidden="true">
+    <div></div>
+    <div></div>
+    <div class="bb1 building-wrap">
+      <div class="bb1a bb1-window"></div>
+      <div class="bb1b bb1-window"></div>
+      <div class="bb1c bb1-window"></div>
+      <div class="bb1d"></div>
+    </div>
+    <div class="bb2">
+      <div class="bb2a"></div>
+      <div class="bb2b"></div>
+    </div>
+    <div class="bb3"></div>
+    <div></div>
+    <div class="bb4 building-wrap">
+      <div class="bb4a"><span class="beacon"></span></div>
+      <div class="bb4b"></div>
+      <div class="bb4c window-wrap">
+        <div class="bb4-window blink-slow"></div>
+        <div class="bb4-window"></div>
+        <div class="bb4-window blink-delay"></div>
+        <div class="bb4-window"></div>
+      </div>
+    </div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <!-- ビルの間を飛ぶ光 -->
+  <div class="air-traffic" aria-hidden="true">
+    <div class="flyer flyer-1"></div>
+    <div class="flyer flyer-2"></div>
+  </div>
+
+  <!-- 手前のビル群 -->
+  <div class="foreground-buildings" aria-hidden="true">
+    <div></div>
+    <div></div>
+    <div class="fb1 building-wrap">
+      <div class="fb1a"><span class="beacon beacon-delay"></span></div>
+      <div class="fb1b"></div>
+      <div class="fb1c"></div>
+    </div>
+    <div class="fb2">
+      <div class="fb2a"></div>
+      <div class="fb2b window-wrap">
+        <div class="fb2-window"></div>
+        <div class="fb2-window blink-slow"></div>
+        <div class="fb2-window"></div>
+      </div>
+    </div>
+    <div></div>
+    <div class="fb3 building-wrap">
+      <div class="fb3a window-wrap">
+        <div class="fb3-window blink-delay"></div>
+        <div class="fb3-window"></div>
+        <div class="fb3-window blink-slow"></div>
+      </div>
+      <div class="fb3b"></div>
+      <div class="fb3a"></div>
+      <div class="fb3b"></div>
+    </div>
+    <div class="fb4">
+      <div class="fb4a"></div>
+      <div class="fb4b">
+        <div class="fb4-window"></div>
+        <div class="fb4-window blink-slow"></div>
+        <div class="fb4-window"></div>
+        <div class="fb4-window blink-delay"></div>
+        <div class="fb4-window"></div>
+        <div class="fb4-window"></div>
+      </div>
+    </div>
+    <div class="fb5"></div>
+    <div class="fb6"></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <!-- 街の下の道路エリア（歩道・街灯・2車線道路・走る車） -->
+  <div class="street-scene" aria-hidden="true">
+    <div class="sidewalk">
+      <div class="streetlamp"></div>
+      <div class="streetlamp"></div>
+      <div class="streetlamp"></div>
+      <div class="streetlamp"></div>
+      <div class="streetlamp"></div>
+    </div>
+
+    <div class="road-surface">
+      <div class="road-edge road-edge-top"></div>
+      <div class="road-center-line"></div>
+      <div class="road-edge road-edge-bottom"></div>
+
+      <div class="vehicle vehicle-right v1"></div>
+      <div class="vehicle vehicle-right v2"></div>
+      <div class="vehicle vehicle-left v3"></div>
+      <div class="vehicle vehicle-left v4"></div>
+    </div>
+  </div>
+
+  <!-- デジタル時計本体 -->
+  <main class="clock-container">
+    <div id="date" class="clock-date">----.--.-- // ---</div>
+    <div id="time" class="clock-time">
+      <span id="time-main">00:00</span><span id="time-sec" class="clock-sec">:00</span>
+    </div>
+  </main>
+
+  <!-- ポートフォリオ用：ホバー（またはタップ）で展開するデモ操作パネル -->
+  <aside id="demo-dock" class="demo-dock" aria-label="デモ操作パネル">
+    <button id="demo-toggle" class="demo-trigger" type="button" aria-expanded="false">
+      <span class="demo-dot"></span>
+      <span>DEMO</span>
+    </button>
+
+    <div class="demo-panel">
+      <div class="demo-header">
+        <span class="demo-title">TIME &amp; SKY DEMO</span>
+        <span id="demo-sun-info" class="demo-sun-info">☀ --:-- / 🌙 --:--</span>
+      </div>
+
+      <div class="demo-section">
+        <span class="demo-label">再生 / リセット</span>
+        <div class="demo-grid demo-row">
+          <button id="btn-timelapse" class="demo-btn demo-btn-primary" type="button">▶ 24h 早送り</button>
+          <button id="btn-live" class="demo-btn" type="button">↺ 現在時刻</button>
+        </div>
+      </div>
+
+      <div class="demo-section">
+        <span class="demo-label">時間帯プレビュー</span>
+        <div class="demo-grid demo-grid-4">
+          <button class="demo-btn" type="button" data-time="dawn">朝</button>
+          <button class="demo-btn" type="button" data-time="noon">昼</button>
+          <button class="demo-btn" type="button" data-time="sunset">夕</button>
+          <button class="demo-btn" type="button" data-time="night">夜</button>
+        </div>
+      </div>
+
+      <div class="demo-section">
+        <span class="demo-label">季節（日の出・日の入り比較）</span>
+        <div class="demo-grid demo-grid-3">
+          <button class="demo-btn is-active" type="button" data-season="0">今日</button>
+          <button class="demo-btn" type="button" data-season="1">夏至</button>
+          <button class="demo-btn" type="button" data-season="2">冬至</button>
+        </div>
+      </div>
+
+      <div class="demo-section">
+        <label class="demo-label" for="city-select">基準地域（日本）</label>
+        <select id="city-select" class="demo-select">
+          <option value="tokyo" selected>東京 (Tokyo)</option>
+          <option value="sapporo">札幌 (Sapporo)</option>
+          <option value="sendai">仙台 (Sendai)</option>
+          <option value="nagoya">名古屋 (Nagoya)</option>
+          <option value="osaka">大阪 (Osaka)</option>
+          <option value="fukuoka">福岡 (Fukuoka)</option>
+          <option value="naha">那覇 (Naha)</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <!-- プレビュー確認時のみ表示される小さなバッジ（通常時は非表示） -->
+  <div id="preview-badge" class="preview-badge" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
