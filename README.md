@@ -4,8 +4,7 @@
 
 ブラウザ上でのWebアプリとしてはもちろん、**Lively Wallpaper** などを利用して Windows のデスクトップ壁紙として常駐させることもできます。
 
-<!-- GitHub Pages で公開したら、ここにURLとスクリーンショット／GIFを貼れます -->
-<!-- 🔗 **Live Demo**: https://<あなたのユーザー名>.github.io/desktop-clock/ -->
+> 🔗 **Live Demo（ブラウザで今すぐ動かす）**: https://asunimukattebatfuraig-lang.github.io/desktop-clock/
 
 ---
 
@@ -25,7 +24,7 @@
 ## 使い方
 
 ### 1. ブラウザで開く
-`index.html` を Chrome / Edge などのブラウザで開くだけでそのまま動作します。
+公開中の [Live Demo](https://asunimukattebatfuraig-lang.github.io/desktop-clock/) にアクセスするか、ローカルの `index.html` を Chrome / Edge などのブラウザで開くだけでそのまま動作します。
 
 ### 2. デモ操作（パネル ＆ キーボード）
 右上の **`DEMO`** にマウスを乗せるか、以下のキーボード操作で全時間帯・季節を確認できます。
@@ -66,5 +65,9 @@ desktop-clock/
 └── README.md    # プロジェクト説明
 ```
 
-## 参考・クレジット
-- ビル群シルエットの基本レイアウトは freeCodeCamp の *City Skyline* を参考に構築し、24時間の太陽連動アニメーション、道路・街灯・車の演出、デジタル時計UI、ホバー展開デモパネルを独自に設計・実装しています。
+## 制作の背景・クレジット
+- 背景のビル群デザインは、**freeCodeCamp** のカリキュラム（*Learn CSS Variables by Building a City Skyline*）で自身で制作した街並み（City Skyline）をベースにしています。
+- その学習作品を土台として、「デスクトップ背景として使える動く時計にしたい」という発想から、以下の機能を独自に設計・拡張しました。
+  - 日本の日の出・日の入り計算（NOAA計算式）に連動した24時間の空・街・太陽・月のリアルタイム変化
+  - 星空・流れ星・流れる雲・航空障害灯・歩道・街灯・2車線道路と走る車のアニメーション
+  - 昼夜で雰囲気が変わるデジタル時計 UI ＆ ポートフォリオ確認用のホバー展開デモパネル
